@@ -1,0 +1,194 @@
+[
+  {
+    "metodo": "GET",
+    "caminho": "/sucos",
+    "corpo_enviado": null,
+    "status": 200,
+    "resposta": []
+  },
+  {
+    "metodo": "GET",
+    "caminho": "/frutas/banana",
+    "corpo_enviado": null,
+    "status": 200,
+    "resposta": {
+      "nome": "Banana",
+      "calorias": 96,
+      "acucar": 17.2
+    }
+  },
+  {
+    "metodo": "GET",
+    "caminho": "/frutas/strawberry",
+    "corpo_enviado": null,
+    "status": 200,
+    "resposta": {
+      "nome": "Strawberry",
+      "calorias": 29,
+      "acucar": 5.4
+    }
+  },
+  {
+    "metodo": "POST",
+    "caminho": "/sucos",
+    "corpo_enviado": {
+      "nome": "Vitamina Tropical",
+      "frutas": [
+        "banana",
+        "strawberry"
+      ],
+      "tem_gosto_de": "Tamarindo"
+    },
+    "status": 201,
+    "resposta": {
+      "nome": "Vitamina Tropical",
+      "frutas": [
+        "banana",
+        "strawberry"
+      ],
+      "tem_gosto_de": "Tamarindo",
+      "id": 1,
+      "total_calorias": 125,
+      "total_acucar": 22.6
+    }
+  },
+  {
+    "metodo": "GET",
+    "caminho": "/sucos",
+    "corpo_enviado": null,
+    "status": 200,
+    "resposta": [
+      {
+        "nome": "Vitamina Tropical",
+        "frutas": [
+          "banana",
+          "strawberry"
+        ],
+        "tem_gosto_de": "Tamarindo",
+        "id": 1,
+        "total_calorias": 125,
+        "total_acucar": 22.6
+      }
+    ]
+  },
+  {
+    "metodo": "PUT",
+    "caminho": "/sucos/1",
+    "corpo_enviado": {
+      "frutas": [
+        "banana",
+        "banana"
+      ]
+    },
+    "status": 200,
+    "resposta": {
+      "nome": "Vitamina Tropical",
+      "frutas": [
+        "banana",
+        "banana"
+      ],
+      "tem_gosto_de": "Tamarindo",
+      "id": 1,
+      "total_calorias": 192,
+      "total_acucar": 34.4
+    }
+  },
+  {
+    "metodo": "GET",
+    "caminho": "/frutas/frutainventada",
+    "corpo_enviado": null,
+    "status": 404,
+    "resposta": {
+      "detail": "Fruta 'frutainventada' não encontrada. Confira o nome em inglês."
+    }
+  },
+  {
+    "metodo": "POST",
+    "caminho": "/sucos",
+    "corpo_enviado": {
+      "nome": "Vitamina Tropical",
+      "frutas": [
+        "banana",
+        "frutainventada"
+      ],
+      "tem_gosto_de": "Tamarindo"
+    },
+    "status": 404,
+    "resposta": {
+      "detail": "Fruta 'frutainventada' não encontrada. Confira o nome em inglês."
+    }
+  },
+  {
+    "metodo": "PUT",
+    "caminho": "/sucos/1",
+    "corpo_enviado": {
+      "frutas": [
+        "frutainventada"
+      ]
+    },
+    "status": 404,
+    "resposta": {
+      "detail": "Fruta 'frutainventada' não encontrada. Confira o nome em inglês."
+    }
+  },
+  {
+    "metodo": "PUT",
+    "caminho": "/sucos/999",
+    "corpo_enviado": {
+      "frutas": [
+        "banana"
+      ]
+    },
+    "status": 404,
+    "resposta": {
+      "detail": "Suco de ID 999 não encontrado."
+    }
+  },
+  {
+    "metodo": "POST",
+    "caminho": "/sucos",
+    "corpo_enviado": {
+      "nome": "Vitamina Tropical",
+      "frutas": [],
+      "tem_gosto_de": "Tamarindo"
+    },
+    "status": 422,
+    "resposta": {
+      "detail": [
+        {
+          "type": "too_short",
+          "loc": [
+            "body",
+            "frutas"
+          ],
+          "msg": "List should have at least 1 item after validation, not 0",
+          "input": [],
+          "ctx": {
+            "field_type": "List",
+            "min_length": 1,
+            "actual_length": 0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "GET",
+    "caminho": "/sucos",
+    "corpo_enviado": null,
+    "status": 200,
+    "resposta": [
+      {
+        "nome": "Vitamina Tropical",
+        "frutas": [
+          "banana",
+          "banana"
+        ],
+        "tem_gosto_de": "Tamarindo",
+        "id": 1,
+        "total_calorias": 192,
+        "total_acucar": 34.4
+      }
+    ]
+  }
+]
